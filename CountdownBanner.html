@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initiamainscale=1.0">
+    <title>Countdown</title>
+    <link rel="stylesheet" href="./CountDown.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>time_diff = function (secs) { var diffDays = Math.floor(secs / 86400); var diffHrs = Math.floor((secs % 86400) / 3600); var diffMins = Math.floor(((secs % 86400) % 3600) / 60); var diffSecs = Math.round(((secs % 86400) % 3600) % 60); var totalMins = (diffDays * 24 * 60) + (diffHrs * 60) + diffMins; var totalSecs = totalMins * 60 + diffSecs; if (totalMins > 0) { diffDays = (diffDays < 10) ? "0" + diffDays : diffDays; diffHrs = (diffHrs < 10) ? "0" + diffHrs : diffHrs; diffMins = (diffMins < 10) ? "0" + diffMins : diffMins; diffSecs = (diffSecs < 10) ? "0" + diffSecs : diffSecs; } return { day: diffDays, hour: diffHrs, min: diffMins, sec: diffSecs, totalMins: totalMins, totalSecs: totalSecs }; };</script>
+</head>
+
+<body>
+    <div class="js-main-header-container"></div>
+</body>
+<script>
+    var dscText = "10% Discount in addition to All Discounts!";
+    var link = "";
+    var endDate = "2673742";
+    if (jQuery('#main').length == 0) {
+        jQuery('.js-main-header-container').append('<div id="main" class="main"><a class="link" href="' + link + '" target="_blank"><div id="txt" class="txt">' + dscText + '</div><img src="./timer.png" class="sayacimg"><div class="countdown"><div class="day"><div class="time" id="day">00</div></div><span style="margin-right:4px;color:#fff;margin-bottom: 2px;">:</span><div class="hour"><div class="time" id="hour">00</div></div><span style="margin-right:4px;color:#fff;margin-bottom: 2px;">:</span><div class="min"><div class="time" id="min">00</div></div><span style="margin-left:2px;color:#fff;margin-bottom: 2px;">:</span><div class="sec"><div class="time" id="sec">00</div></div></div></a><button class="close">X</button></div>');
+    }
+
+    if (document.querySelector('#header')) {
+        document.querySelector('#header').classList.add('header');
+    }
+
+    document.querySelector('.close').addEventListener('click', function () {
+        document.querySelector('.main').remove();
+        if (document.querySelector('.header')) {
+            document.querySelector('.header').classList.remove('header');
+        }
+    });
+
+    var seconds = endDate * 60;
+    var countdown = function (day, hour, min, sec, enddate) {
+        var interval = setInterval(function () {
+            --seconds; res = time_diff(seconds);
+            if (day) { day.text(res.day); } if (hour) { hour.text(res.hour); } if (min) { min.text(res.min); } if (sec) { sec.text(res.sec); } if (res.totalSecs < 0) { clearInterval(interval); }
+        }, 1000);
+    }; var day = $('#day'), hour = $('#hour'), min = $('#min'), sec = $('#sec'); countdown(day, hour, min, sec, seconds);
+
+</script>
+
+</html>

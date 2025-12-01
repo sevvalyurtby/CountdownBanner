@@ -1,0 +1,123 @@
+.header{
+	top: 40px !important;
+}
+.close{display: none;}
+
+.link{text-decoration:none !important;
+   	height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+} 
+
+.time{font-size: 20px;font-weight: 500; line-height: 17px;     color: #0C4976;color: #fff;}
+
+.main{    width: 100%;
+  	position:relative;
+  	justify-content:center;
+   	height: 40px;
+  background: #A6652D;
+  display:flex;
+  align-items:center;
+}
+
+
+.txt{font-size: 20px;font-weight: 500;font-stretch: normal;font-style: normal;line-height:20px;letter-spacing: normal;text-align: center; color: #fff;
+display:inline-block;
+  margin-right: 20px;
+color:  #fff;
+}
+
+.countdown{display:flex; align-items:center;}
+
+.time-txt{
+	font-size: 10px;
+        color:  #fff;
+  	line-height: 12px;
+}
+
+.sec{   
+    width: 23px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.hour{    
+    width: 18px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.min{    
+    width: 15px;
+    height: 30px;
+    border-radius: 4px;
+    margin-right: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.btncont{
+  	color: #fff;
+	font-style: normal;
+	font-weight: 500;
+	font-size: 13px;
+	line-height: 21px;
+	text-align: center;
+	letter-spacing: 0.6px;
+  	background-color: white;
+  	border-radius: 6px;
+  	padding: 5px 10px;
+}
+
+.btn{position: relative;top: 25%;}
+@media screen and (max-width: 800px){
+	.main{ 
+   	height: 70px;
+      
+}
+  .close{
+  	display: none !important;
+  }
+} 
+.sayacimg{
+	width: 25px;
+  	margin: 0 4px 3px 20px;
+}
+@media screen and (max-width: 420px){
+  .sayacimg{
+		width: 15px;
+  		margin: 0 4px 3px 0px;
+  }
+  .min{
+  		width: 8px;
+  }
+  .hour{
+  		width: 12px;
+  }
+  .sec{
+  		width: 17px;
+  }
+  .txt{
+    	font-size: 13px;
+  }
+  .txt{
+    	font-size: 13px;
+  }
+  .time{
+    	font-size: 13px;
+  }
+  .main{ 
+   		height: 40px;
+  }
+}
